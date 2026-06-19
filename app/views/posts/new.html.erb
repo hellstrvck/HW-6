@@ -1,0 +1,19 @@
+<% content_for :title, "Створити пост — Bazuk Blog" %>
+
+<div class="page-container page-container--narrow">
+  <div class="back-bar">
+    <%= link_to posts_path, class: "back-link" do %>
+      <span>←</span> Назад до всіх постів
+    <% end %>
+  </div>
+
+  <div class="form-page">
+    <div class="form-page__header">
+      <div class="form-page__icon">✦</div>
+      <h1 class="form-page__title">Створити новий пост</h1>
+      <p class="form-page__subtitle">Заповніть форму нижче, щоб опублікувати нову статтю</p>
+    </div>
+
+    <%= render "form", post: @post %>
+  </div>
+</div>

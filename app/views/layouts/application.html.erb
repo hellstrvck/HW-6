@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <title><%= content_for(:title) || "Bazuk Blog" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="Bazuk Blog — навчальний блог на Ruby on Rails з CRUD функціональністю">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="header-brand">
+          <span class="brand-icon">✦</span>
+          Bazuk Blog
+        </a>
+        <nav class="header-nav">
+          <%= link_to "Головна", root_path, class: "nav-link" %>
+          <%= link_to "Всі пости", posts_path, class: "nav-link" %>
+          <%= link_to "Створити пост", new_post_path, class: "nav-link nav-link--cta" %>
+        </nav>
+      </div>
+    </header>
+
+    <% if notice.present? %>
+      <div class="flash flash--notice" id="flash-notice">
+        <span class="flash-icon">✓</span>
+        <%= notice %>
+        <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+      </div>
+    <% end %>
+
+    <% if alert.present? %>
+      <div class="flash flash--alert" id="flash-alert">
+        <span class="flash-icon">⚠</span>
+        <%= alert %>
+        <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+      </div>
+    <% end %>
+
+    <main class="main-content">
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© 2024 Bazuk Blog · Владислав Базюк · 2П-22 · Ruby on Rails</p>
+      </div>
+    </footer>
+  </body>
+</html>

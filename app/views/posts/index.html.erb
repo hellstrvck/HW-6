@@ -1,0 +1,55 @@
+<% content_for :title, "Усі пости — Bazuk Blog" %>
+
+<div class="page-container">
+  <div class="page-header">
+    <div class="page-header__text">
+      <p class="page-eyebrow">Блог</p>
+      <h1 class="page-title">Усі пости</h1>
+      <p class="page-subtitle">Читайте, редагуйте та керуйте публікаціями блогу</p>
+    </div>
+    <div class="page-header__actions">
+      <%= link_to new_post_path, class: "btn btn--primary btn--lg" do %>
+        <span>+</span> Створити пост
+      <% end %>
+    </div>
+  </div>
+
+  <% if @posts.any? %>
+    <div class="posts-grid" id="posts">
+      <% @posts.order(created_at: :desc).each do |post| %>
+        <article class="post-card" id="<%= dom_id(post) %>">
+          <div class="post-card__header">
+            <span class="post-card__badge">Пост</span>
+            <time class="post-card__date" datetime="<%= post.created_at.iso8601 %>">
+              <%= post.created_at.strftime("%d.%m.%Y") %>
+            </time>
+          </div>
+
+          <h2 class="post-card__title">
+            <%= link_to post.title.presence || "Без назви", post, class: "post-card__title-link" %>
+          </h2>
+
+          <p class="post-card__preview">
+            <%= truncate(post.body.to_s, length: 120, omission: "…") %>
+          </p>
+
+          <div class="post-card__actions">
+            <%= link_to "Переглянути", post, class: "btn btn--outline btn--sm" %>
+            <%= link_to "Редагувати", edit_post_path(post), class: "btn btn--ghost btn--sm" %>
+            <%= button_to "Видалити", post, method: :delete,
+                class: "btn btn--danger btn--sm",
+                form: { class: "inline-form" },
+                data: { turbo_confirm: "Ви впевнені, що хочете видалити цей пост?" } %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <div class="empty-state__icon">📝</div>
+      <h2 class="empty-state__title">Постів поки немає</h2>
+      <p class="empty-state__text">Почніть блог — створіть свою першу публікацію!</p>
+      <%= link_to "Створити перший пост", new_post_path, class: "btn btn--primary btn--lg" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,19 @@
+<% content_for :title, "Редагувати пост — Bazuk Blog" %>
+
+<div class="page-container page-container--narrow">
+  <div class="back-bar">
+    <%= link_to @post, class: "back-link" do %>
+      <span>←</span> Назад до посту
+    <% end %>
+  </div>
+
+  <div class="form-page">
+    <div class="form-page__header">
+      <div class="form-page__icon">✎</div>
+      <h1 class="form-page__title">Редагувати пост</h1>
+      <p class="form-page__subtitle">Внесіть зміни та натисніть «Зберегти»</p>
+    </div>
+
+    <%= render "form", post: @post %>
+  </div>
+</div>

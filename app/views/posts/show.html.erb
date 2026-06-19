@@ -1,0 +1,42 @@
+<% content_for :title, "#{@post.title} — Bazuk Blog" %>
+
+<div class="page-container page-container--narrow">
+  <div class="back-bar">
+    <%= link_to posts_path, class: "back-link" do %>
+      <span>←</span> Назад до всіх постів
+    <% end %>
+  </div>
+
+  <article class="post-article">
+    <header class="post-article__header">
+      <div class="post-article__meta">
+        <span class="post-card__badge">Пост</span>
+        <time class="post-card__date" datetime="<%= @post.created_at.iso8601 %>">
+          Опубліковано: <%= @post.created_at.strftime("%d.%m.%Y о %H:%M") %>
+        </time>
+      </div>
+      <h1 class="post-article__title"><%= @post.title.presence || "Без назви" %></h1>
+    </header>
+
+    <div class="post-article__body">
+      <%= simple_format(@post.body.to_s) %>
+    </div>
+
+    <footer class="post-article__footer">
+      <div class="post-article__actions">
+        <%= link_to "← Назад", posts_path, class: "btn btn--ghost" %>
+        <%= link_to "✎ Редагувати", edit_post_path(@post), class: "btn btn--outline" %>
+        <%= button_to "✕ Видалити", @post, method: :delete,
+            class: "btn btn--danger",
+            form: { class: "inline-form" },
+            data: { turbo_confirm: "Ви впевнені, що хочете видалити цей пост?" } %>
+      </div>
+
+      <% if @post.updated_at != @post.created_at %>
+        <p class="post-article__updated">
+          Оновлено: <%= @post.updated_at.strftime("%d.%m.%Y о %H:%M") %>
+        </p>
+      <% end %>
+    </footer>
+  </article>
+</div>
